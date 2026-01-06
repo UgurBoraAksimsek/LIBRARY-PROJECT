@@ -1,0 +1,95 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Library API",
+    "version": "1.0.0",
+    "description": "C tabanlı Library CLI için Flask REST API"
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:5050" }
+  ],
+  "paths": {
+    "/books": {
+      "get": {
+        "summary": "Tüm kitapları listele",
+        "responses": {
+          "200": { "description": "Kitap listesi" }
+        }
+      },
+      "post": {
+        "summary": "Yeni kitap ekle",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["isbn","title","author","year","tags","available"],
+                "properties": {
+                  "isbn": { "type": "string" },
+                  "title": { "type": "string" },
+                  "author": { "type": "string" },
+                  "year": { "type": "integer" },
+                  "tags": { "type": "string" },
+                  "available": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Oluşturuldu" },
+          "409": { "description": "Duplicate ISBN" }
+        }
+      }
+    },
+    "/books/{isbn}": {
+      "get": {
+        "summary": "ISBN ile kitap getir",
+        "parameters": [
+          {
+            "name": "isbn",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Bulundu" },
+          "404": { "description": "Bulunamadı" }
+        }
+      },
+      "delete": {
+        "summary": "ISBN ile kitap sil",
+        "parameters": [
+          {
+            "name": "isbn",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Silindi" },
+          "404": { "description": "Bulunamadı" }
+        }
+      }
+    },
+    "/books/search": {
+      "get": {
+        "summary": "Kitap ismine göre arama",
+        "parameters": [
+          {
+            "name": "title",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": { "description": "Arama sonucu" }
+        }
+      }
+    }
+  }
+}
